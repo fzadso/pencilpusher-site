@@ -28,5 +28,32 @@ export default {
     printPrice: data => (data.print_price || data.print_price === 0) ? data.print_price : data.settings.print_price_default,
     canBuyOriginal: data => !data.sold && !!data.original_price,
     canBuyPrint: data => data.prints_available !== false,
+    // The "offers" part of the Product data Google reads (price, stock, shipping, returns).
+    // Shipping and returns come from Site settings, so they match what checkout charges and the
+    // "Shipping & returns" text: flat fee per order, U.S. only; no returns (damaged items are refunded).
+    offerLd: data => {
+      const st = data.settings || {};
+      const original = !data.sold && !!data.original_price;
+      const print = data.prints_available !== false;
+      const printPrice = (data.print_price || data.print_price === 0) ? data.print_price : st.print_price_default;
+      return {
+        "@type": "Offer",
+        priceCurrency: "USD",
+        price: (original ? data.original_price : printPrice) || 0,
+        availability: original || print ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+        itemCondition: "https://schema.org/NewCondition",
+        url: `${st.url}${data.page.url}`,
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: { "@type": "MonetaryAmount", value: (original ? st.shipping_original : st.shipping_print) || 0, currency: "USD" },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+        },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "US",
+          returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        },
+      };
+    },
   },
 };
