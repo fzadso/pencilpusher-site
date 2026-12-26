@@ -3,3 +3,11 @@
 
 /api/*
   Cache-Control: no-store
+
+# The project's own pages.dev addresses (and preview builds) show the same site as
+# thepencilpusher.net; keep them out of Google so they aren't counted as duplicate pages.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

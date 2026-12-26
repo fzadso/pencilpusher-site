@@ -5,6 +5,9 @@ export default {
   layout: "artwork.njk",
   permalink: data => `/art/${data.page.fileSlug}/`,
   eleventyComputed: {
+    // Browser-tab / Google title, e.g. "Ridges of the Wild, acrylic painting". Naming the medium keeps
+    // two pieces with the same name (pencil and acrylic versions) from looking like duplicate pages.
+    seoTitle: data => `${data.title}, ${data.medium === "Acrylic" ? "acrylic painting" : "pencil drawing"}`,
     pic: async data => {
       const p = await processImage(data.image);
       return p && { thumb: p.thumb, large: p.large, width: p.width, height: p.height, webpSrcset: p.webpSrcset, jpegSrcset: p.jpegSrcset };

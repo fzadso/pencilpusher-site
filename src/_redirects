@@ -11,6 +11,16 @@
 /art/lookout/            /shop/  301
 /art/nesting-pair/       /shop/  301
 /art/silver-fox/         /shop/  301
+# The same addresses without the ending slash
+/art/bighorn            /shop/  301
+/art/blue-eyes          /commissions/  301
+/art/classical-relief   /shop/  301
+/art/four-of-a-kind     /shop/  301
+/art/gathering-of-wings /shop/  301
+/art/high-country-ram   /shop/  301
+/art/lookout            /shop/  301
+/art/nesting-pair       /shop/  301
+/art/silver-fox         /shop/  301
 /art                     /shop/  301
 /art/                    /shop/  301
 

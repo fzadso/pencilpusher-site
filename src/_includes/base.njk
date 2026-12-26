@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% set pageTitle = (title + " | " + settings.site_name) if title else (settings.site_name + " | " + settings.tagline) %}
+{% set pageTitle = ((seoTitle or title) + " | " + settings.site_name) if title else (settings.site_name + " | " + settings.tagline) %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ description or settings.description }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ settings.url }}{{ page.url }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ settings.site_name }}">
